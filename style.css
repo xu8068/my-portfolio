@@ -149,6 +149,16 @@ footer {
     .section {
         margin: 25px auto;
     }
+    .hero-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.hero-button {
+    width: 200px;
+    text-align: center;
+}
 }
 
 /* 打招呼区域 */
@@ -232,4 +242,90 @@ html {
     border-radius: 8px;
     margin: 12px 0 18px;
     display: block;
+}
+.github-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 22px;
+    background-color: #c9a66b;
+    color: #172638;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.github-link:hover {
+    background-color: #dfc28e;
+    transform: translateY(-3px);
+}
+#typingTitle::after {
+    content: "|";
+    color: #c9a66b;
+    margin-left: 5px;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+.hero-button {
+    display: inline-block;
+vertical-align: middle;
+    margin: 20px 6px 0;
+    padding: 12px 26px;
+    background-color: #c9a66b;
+    color: #172638;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.hero-button:hover {
+    background-color: #dfc28e;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+.hero-button-secondary {
+    background-color: transparent;
+    color: #c9a66b;
+    border: 2px solid #c9a66b;
+}
+
+.hero-button-secondary:hover {
+    background-color: #c9a66b;
+    color: #172638;
+}
+/* 返回顶部按钮 */
+#backToTop {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background-color: #c9a66b;
+    color: #172638;
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    z-index: 999;
+    display: none;
+}
+
+/* 向下滚动后显示按钮 */
+#backToTop.show {
+    display: block;
+}
+
+/* 鼠标悬停效果 */
+#backToTop:hover {
+    background-color: #dfc28e;
+    transform: translateY(-5px);
 }

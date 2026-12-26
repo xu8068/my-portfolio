@@ -37,7 +37,7 @@
 
         <p class="welcome">WELCOME TO MY WEBSITE</p>
 
-        <h1>你好，我是一个热爱技术的大学生</h1>
+       <h1 id="typingTitle">你好，我是一个热爱技术的大学生</h1>
 
         <p class="description">
             学习编程，探索人工智能，记录成长。
@@ -60,7 +60,17 @@
 </div>
 
         <a href="#about" class="main-button">了解我</a>
+<div class="hero-actions">
 
+    <a href="#about" class="hero-button">
+        了解我更多 →
+    </a>
+
+    <a href="#projects" class="hero-button hero-button-secondary">
+        查看我的作品 →
+    </a>
+
+</div>
     </section>
 
 
@@ -128,9 +138,10 @@
     <p>项目功能：个人介绍、访客打招呼、作品展示。</p>
 </div>
 <p>
-    <a href="https://github.com/xu8068/my-portfolio"
-       target="_blank"
-       rel="noopener noreferrer">
+    <a class="github-link"
+   href="https://github.com/xu8068/my-portfolio"
+   target="_blank"
+   rel="noopener noreferrer">
         查看 GitHub 源代码
     </a>
 </p>
@@ -161,7 +172,9 @@
 
 
     <script src="script.js"></script>
-
+<button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    ↑
+</button>
 </body>
 
 </html>
