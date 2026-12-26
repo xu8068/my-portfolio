@@ -18,3 +18,9 @@ function sayWelcome() {
     }
 
 }
+// 展开或收起作品详情
+function toggleProjectDetails() {
+    let details = document.getElementById("projectDetails");
+
+    details.hidden = !details.hidden;
+}
