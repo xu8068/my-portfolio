@@ -1,4 +1,4 @@
-for (let i=1 ; i<=5; rray. i++){
+for (let i = 1; i <= 5; i++) {
      console.log("你好,我正在学习javascript!");
      
 }
