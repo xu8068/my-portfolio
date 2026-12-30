@@ -385,3 +385,71 @@ vertical-align: middle;
     font-weight: bold;
     font-size: 14px;
 }
+
+/* 首页欢迎区域升级 */
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #172638, #29445f, #20364d);
+    padding: 70px 20px;
+}
+
+/* 欢迎标题 */
+.hero h1 {
+    font-size: 42px;
+    color: #ffffff;
+    letter-spacing: 2px;
+}
+
+/* 欢迎区域文字 */
+.hero p {
+    color: #e1e5ea;
+    font-size: 17px;
+    max-width: 650px;
+    margin-top: 12px;
+}
+
+/* 首页按钮 */
+.hero-button {
+    margin-top: 30px;
+    padding: 14px 32px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* 鼠标悬停效果 */
+.hero-button:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* 手机屏幕适配 */
+@media (max-width: 650px) {
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+}
+/* 首页两个按钮横向排列 */
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+/* ZH 个人品牌 Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #d6b56d;
+}
