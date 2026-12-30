@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>我的个人作品集</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 顶部导航栏 -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">我的个人主页</div>
+
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#skills">我的技能</a></li>
+                <li><a href="#projects">我的作品</a></li>
+                <li><a href="#learning">学习进度</a></li>
+                <li><a href="#contact">联系我</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- 首页 -->
+    <section id="home" class="hero">
+
+        <p class="welcome">WELCOME TO MY WEBSITE</p>
+
+       <h1 id="typingTitle">你好，我是一个热爱技术的大学生</h1>
+
+        <p class="description">
+            学习编程，探索人工智能，记录成长。
+        </p>
+
+<div class="greeting-box">
+
+    <input
+        type="text"
+        id="visitorName"
+        placeholder="请输入你的名字"
+    >
+
+    <button onclick="sayWelcome()">
+        打个招呼
+    </button>
+
+    <p id="greetingText"></p>
+
+</div>
+
+        <a href="#about" class="main-button">了解我</a>
+<div class="hero-actions">
+
+    <a href="#about" class="hero-button">
+        了解我更多 →
+    </a>
+
+    <a href="#projects" class="hero-button hero-button-secondary">
+        查看我的作品 →
+    </a>
+
+</div>
+    </section>
+
+
+    <!-- 关于我 -->
+    <section id="about" class="section">
+
+        <h2>关于我</h2>
+
+        <p>
+    我是一名软件技术专业的大学生，
+    正在从基础开始学习网页开发、JavaScript 和人工智能技术。
+    我喜欢通过动手实践，把学到的知识变成真正能运行的项目。
+</p>
+
+<p>
+    我对中国历史和新兴科技都很感兴趣，
+    喜欢探索 AI 带来的新可能。
+    目前正在不断学习和积累经验，
+    希望未来能够独立开发有实用价值的作品。
+</p>
+    </section>
+
+
+    <!-- 我的技能 -->
+    <section id="skills" class="section">
+
+        <h2>我的技能</h2>
+
+        <div class="skill-list">
+
+           <div class="skill">HTML（基础接触）</div>
+<div class="skill">CSS（基础接触）</div>
+<div class="skill">JavaScript（正在学习）</div>
+<div class="skill">Java（基础学习）</div>
+<div class="skill">SQL（基础学习）</div>
+<div class="skill">AI辅助开发（实践中）</div>
+<div class="skill">GitHub Pages部署（已完成）</div>
+        </div>
+
+    </section>
+
+
+    <!-- 我的作品 -->
+    <section id="projects" class="section">
+
+        <h2>我的作品</h2>
+
+        <div class="project-card">
+
+            <h3>个人作品集网站</h3>
+<img src="portfolio.png" alt="我的个人网站截图" class="project-image">
+            <p>
+                这是我的第一个网页开发项目，
+                用来记录学习过程和展示自己的作品。
+            </p>
+
+            <span>正在制作中</span>
+<button type="button" onclick="toggleProjectDetails()">
+    查看项目详情
+</button>
+
+<div id="projectDetails" hidden>
+    <p>这是我制作的第一个个人网站。</p>
+    <p>使用技术：HTML、CSS、JavaScript。</p>
+    <p>项目功能：个人介绍、访客打招呼、作品展示。</p>
+</div>
+<p>
+    <a class="github-link"
+   href="https://github.com/xu8068/my-portfolio"
+   target="_blank"
+   rel="noopener noreferrer">
+        查看 GitHub 源代码
+    </a>
+</p>
+        </div>
+
+    </section>
+<!-- 我的学习进度 -->
+<section id="learning" class="section">
+
+    <h2>我的学习进度</h2>
+
+    <div class="project-card">
+
+        <div class="learning-item">
+    <h3>HTML 网页结构</h3>
+    <p>学习网页的基本结构，能够独立修改 HTML 页面。</p>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: 40%;"></div>
+    </div>
+    <span>40%</span>
+</div>
+
+<div class="learning-item">
+    <h3>CSS 网页样式</h3>
+    <p>学习颜色、布局、卡片、按钮和手机端适配。</p>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: 35%;"></div>
+    </div>
+    <span>35%</span>
+</div>
+
+<div class="learning-item">
+    <h3>JavaScript 交互</h3>
+    <p>正在学习网页交互，已经实现打招呼和动态打字效果。</p>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: 20%;"></div>
+    </div>
+    <span>20%</span>
+</div>
+
+<div class="learning-item">
+    <h3>GitHub Pages 部署</h3>
+    <p>已经成功部署个人网站，可以通过互联网访问。</p>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: 80%;"></div>
+    </div>
+    <span>80%</span>
+</div>
+    </div>
+
+</section>
+
+    <!-- 联系我 -->
+    <section id="contact" class="section">
+
+        <h2>联系我</h2>
+
+        <p>欢迎交流技术、AI和有趣的想法。</p>
+<p>
+    Gmail：
+    <a href="mailto:xuzihaoxu353@gmail.com">给我发邮件</a>
+</p>
+    </section>
+
+
+    <!-- 页脚 -->
+    <footer>
+
+        <p>© 2026 我的个人作品集</p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+<button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    ↑
+</button>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53b570c0049843f08c6740a36ce261a3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+
+</html>
+

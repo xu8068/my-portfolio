@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简约小店 - 商品展示</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">简约小店</div>
+
+    <nav>
+    <a href="#">首页</a>
+    <a href="#products">商品</a>
+    <a href="#contact">联系我们</a>
+<a href="#" onclick="showProfile(); return false;">个人中心</a>
+    <span id="guestLinks">
+        <a href="#" onclick="showLogin(); return false;">登录</a>
+        <a href="#" onclick="showRegister(); return false;">注册</a>
+    </span>
+
+    <span id="userInfo">未登录</span>
+
+    <button id="logoutButton" onclick="logout()">退出登录</button>
+</nav>
+</header>
+
+    <h1>欢迎来到简约小店</h1>
+    <p>发现生活中的美好好物。</p>
+<h2>我们的精选商品</h2>
+
+<!-- 商品搜索框 -->
+<div class="search-box">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="搜索商品名称..."
+        oninput="searchProducts()"
+    >
+</div>
+
+<!-- 商品分类 -->
+<div class="categories">
+    <button onclick="filterProducts('all')">全部商品</button>
+    <button onclick="filterProducts('生活用品')">生活用品</button>
+    <button onclick="filterProducts('文具')">文具</button>
+    <button onclick="filterProducts('灯具')">灯具</button>
+</div>
+
+
+
+<p id="noResults" style="display: none; text-align: center; color: #888;">
+    没有找到相关商品
+</p>
+<div class="products" id="products">
+
+    <!-- 商品一 -->
+    <div class="product" data-category="生活用品">
+        <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600" alt="简约马克杯">
+        <h3>简约马克杯</h3>
+        <p>价格：29.9 元</p>
+        <button onclick="showDetail('简约马克杯')">查看详情</button>
+        <button onclick="addToCart('简约马克杯')">加入购物车</button>
+    </div>
+
+    <!-- 商品二 -->
+    <div class="product" data-category="文具">
+        <img src="https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=600" alt="复古笔记本">
+        <h3>复古笔记本</h3>
+        <p>价格：19.9 元</p>
+        <button onclick="showDetail('复古笔记本')">查看详情</button>
+        <button onclick="addToCart('复古笔记本')">加入购物车</button>
+    </div>
+
+    <!-- 商品三 -->
+    <div class="product" data-category="灯具">
+        <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600" alt="创意台灯">
+        <h3>创意台灯</h3>
+        <p>价格：59.9 元</p>
+        <button onclick="showDetail('创意台灯')">查看详情</button>
+        <button onclick="addToCart('创意台灯')">加入购物车</button>
+    </div>
+
+    <!-- 商品四 -->
+    <div class="product" data-category="生活用品">
+        <img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=600" alt="北欧风水杯">
+        <h3>北欧风水杯</h3>
+        <p>价格：39.9 元</p>
+        <button onclick="showDetail('北欧风水杯')">查看详情</button>
+        <button onclick="addToCart('北欧风水杯')">加入购物车</button>
+    </div>
+<!-- 商品五 -->
+<div class="product" data-category="文具">
+    <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=600" alt="创意便签本">
+    <h3>创意便签本</h3>
+    <p>价格：12.9 元</p>
+    <button onclick="showDetail('创意便签本')">查看详情</button>
+    <button onclick="addToCart('创意便签本')">加入购物车</button>
+</div>
+</div>
+<!-- 购物车区域 -->
+<div class="cart">
+    <h2>我的购物车</h2>
+    <p>商品总数量：<span id="cartCount">0</span> 件</p>
+    <ul id="cartList">
+        <li>购物车还是空的</li>
+    </ul>
+    <h3>总价：<span id="cartTotal">0</span> 元</h3>
+    <button onclick="checkout()">立即结算</button>
+</div>
+<!-- 订单确认区域 -->
+<div class="order-confirm" id="orderConfirm" style="display: none;">
+    <h2>订单确认</h2>
+
+    <p>订单编号：<span id="orderId"></span></p>
+
+    <div id="orderDetails"></div>
+
+    <h3>订单总金额：
+        <span id="orderTotal">0.00</span> 元
+    </h3>
+
+    <button onclick="confirmOrder()">确认订单</button>
+</div>
+<!-- 订单历史区域 -->
+<div class="order-history">
+    <h2>我的历史订单</h2>
+    <div id="orderHistory">
+        暂无历史订单
+    </div>
+</div>
+<!-- 商品详情弹窗 -->
+<div class="modal" id="productModal" onclick="closeDetail()">
+
+    <div class="modal-content" onclick="event.stopPropagation()">
+
+        <span class="close" onclick="closeDetail()">×</span>
+
+        <h2 id="modalName">商品名称</h2>
+
+        <p id="modalPrice">商品价格</p>
+
+        <p id="modalDescription">商品介绍</p>
+
+        <button onclick="closeDetail()">关闭窗口</button>
+
+    </div>
+
+</div>
+
+
+<section class="contact" id="contact">
+    <h2>联系我们</h2>
+    <p>感谢你访问简约小店！</p>
+    <p>邮箱：shop@example.com</p>
+</section>
+
+<script src="script.js"></script>
+<!-- 登录窗口 -->
+<div class="login-modal" id="loginModal">
+    <div class="login-box">
+        <h2>用户登录</h2>
+
+        <input
+            type="text"
+            id="loginUsername"
+            placeholder="请输入用户名"
+        >
+
+        <input
+            type="password"
+            id="loginPassword"
+            placeholder="请输入密码"
+        >
+
+        <button onclick="login()">登录</button>
+
+        <button onclick="closeLogin()">关闭</button>
+    </div>
+</div>
+<!-- 注册窗口 -->
+<div class="login-modal" id="registerModal">
+    <div class="login-box">
+        <h2>用户注册</h2>
+
+        <input
+            type="text"
+            id="registerUsername"
+            placeholder="请设置用户名"
+        >
+
+        <input
+            type="password"
+            id="registerPassword"
+            placeholder="请设置密码"
+        >
+
+        <input
+            type="password"
+            id="confirmPassword"
+            placeholder="请再次输入密码"
+        >
+
+        <button onclick="register()">注册</button>
+
+        <button onclick="closeRegister()">关闭</button>
+    </div>
+</div>
+
+<!-- 个人中心窗口 -->
+<div id="profileModal" class="login-modal">
+    <div class="login-box">
+        <h2>个人中心</h2>
+
+        <p id="profileUsername">用户名：未登录</p>
+
+        <p id="profileOrderCount">订单数量：0</p>
+        <button onclick="changeUsername()">修改用户名</button>
+        <button onclick="changePassword()">修改密码</button>
+<button onclick="showMyOrders()">查看我的订单</button>
+        <button onclick="closeProfile()">关闭</button>
+    </div>
+</div>
+
+</body>
+</html>

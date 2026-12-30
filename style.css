@@ -1,0 +1,387 @@
+
+/* 全局设置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 整个网页 */
+body {
+    font-family: "Microsoft YaHei", sans-serif;
+    background-color: #f5f2eb;
+    color: #263445;
+    line-height: 1.8;
+}
+
+/* 顶部导航 */
+header {
+    background-color: #172638;
+    padding: 18px 8%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #d9b77e;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+/* 首页 */
+.hero {
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #20364d;
+    color: white;
+}
+
+.welcome {
+    color: #d9b77e;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin: 20px 0;
+}
+
+.description {
+    color: #e1e5ea;
+}
+
+.main-button {
+    margin-top: 25px;
+    padding: 10px 28px;
+    background-color: #c9a66b;
+    color: #172638;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+/* 内容区域 */
+.section {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.section h2 {
+    color: #a47b45;
+    margin-bottom: 20px;
+}
+
+/* 技能标签 */
+.skill-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill {
+    background-color: white;
+    padding: 10px 25px;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* 作品卡片 */
+.project-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.project-card span {
+    display: inline-block;
+    margin-top: 15px;
+    color: #a47b45;
+}
+
+/* 页脚 */
+footer {
+    background-color: #172638;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* 手机屏幕适配 */
+@media (max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .section {
+        margin: 25px auto;
+    }
+    .hero-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.hero-button {
+    width: 200px;
+    text-align: center;
+}
+}
+
+/* 打招呼区域 */
+.greeting-box {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.greeting-box input {
+    padding: 12px;
+    border: 1px solid #d9b77e;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.greeting-box button {
+    padding: 12px 24px;
+    background-color: #c9a66b;
+    color: #172638;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.greeting-box button:hover {
+    background-color: #dfc28e;
+}
+
+#greetingText {
+    width: 100%;
+    color: #d9b77e;
+    font-weight: bold;
+}
+html {
+    scroll-behavior: smooth;
+}
+/* 鼠标放到作品卡片上时的效果 */
+.project-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+#projectDetails {
+    margin-top: 18px;
+    padding: 18px;
+    background-color: #172638;
+    border-left: 3px solid #c9a66b;
+    border-radius: 8px;
+    text-align: left;
+}
+
+#projectDetails p {
+    color: #f0e8d8;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+.project-card button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #c9a66b;
+    color: #172638;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.project-card button:hover {
+    background-color: #dfc28e;
+}
+.project-image {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 12px 0 18px;
+    display: block;
+}
+.github-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 22px;
+    background-color: #c9a66b;
+    color: #172638;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.github-link:hover {
+    background-color: #dfc28e;
+    transform: translateY(-3px);
+}
+#typingTitle::after {
+    content: "|";
+    color: #c9a66b;
+    margin-left: 5px;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+.hero-button {
+    display: inline-block;
+vertical-align: middle;
+    margin: 20px 6px 0;
+    padding: 12px 26px;
+    background-color: #c9a66b;
+    color: #172638;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.hero-button:hover {
+    background-color: #dfc28e;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+.hero-button-secondary {
+    background-color: transparent;
+    color: #c9a66b;
+    border: 2px solid #c9a66b;
+}
+
+.hero-button-secondary:hover {
+    background-color: #c9a66b;
+    color: #172638;
+}
+/* 返回顶部按钮 */
+#backToTop {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background-color: #c9a66b;
+    color: #172638;
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    z-index: 999;
+    display: none;
+}
+
+/* 向下滚动后显示按钮 */
+#backToTop.show {
+    display: block;
+}
+
+/* 鼠标悬停效果 */
+#backToTop:hover {
+    background-color: #dfc28e;
+    transform: translateY(-5px);
+}
+/* 我的学习进度 */
+#learning .project-card {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    text-align: left;
+}
+
+#learning .project-card h3 {
+    color: #a47b45;
+    margin-bottom: 8px;
+}
+
+#learning .project-card p {
+    color: #263445;
+    font-size: 14px;
+}
+
+/* 手机端学习进度布局 */
+@media (max-width: 650px) {
+    #learning .project-card {
+        grid-template-columns: 1fr;
+    }
+}
+/* 学习进度卡片 */
+.learning-item {
+    background-color: #f5f2eb;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid #e5d8c3;
+}
+
+/* 进度条背景 */
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #ddd5c8;
+    border-radius: 10px;
+    margin: 12px 0 6px;
+    overflow: hidden;
+}
+
+/* 进度条颜色 */
+.progress-fill {
+    height: 100%;
+    background-color: #c9a66b;
+    border-radius: 10px;
+    transition: width 0.8s ease;
+}
+
+/* 进度百分比 */
+.learning-item span {
+    color: #a47b45;
+    font-weight: bold;
+    font-size: 14px;
+}
